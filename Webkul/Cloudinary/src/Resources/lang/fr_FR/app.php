@@ -17,21 +17,37 @@ return [
         'cloudinary' => [
             'index'  => 'Cloudinary',
             'settings' => [
-                'index'  => 'Settings',
-                'update' => 'Update Settings',
+                'index'  => 'Paramètres',
+                'update' => 'Mettre à jour les paramètres',
             ],
             'sync' => [
-                'index' => 'Sync Media',
+                'index' => 'Synchroniser',
             ],
             'logs' => [
-                'index' => 'Sync Logs',
+                'index' => 'Journaux de synchronisation',
             ],
         ],
     ],
 
+    'logs' => [
+        'datagrid' => [
+            'id'         => 'ID',
+            'created_at' => 'Créé le',
+            'model_type' => 'Type de modèle',
+            'model_id'   => 'ID du modèle',
+            'field'      => 'Champ',
+            'status'     => 'Statut',
+            'search_placeholder' => 'Rechercher par modèle ou champ',
+            'synced'     => 'Synchronisé',
+            'pending'    => 'En attente',
+            'delete'     => 'Supprimer',
+        ],
+    ],
+
     'settings' => [
-        'title' => 'Cloudinary Settings',
-        'general' => 'General',
+        'title' => 'Paramètres Cloudinary',
+        'general' => 'Général',
+        'credentials' => 'Identifiants',
         'active' => [
             'label' => 'Enable Cloudinary Connector',
         ],
@@ -64,11 +80,12 @@ return [
             'missing_credentials' => 'Please provide Cloud Name, API Key, and API Secret.',
         ],
         'validation' => [
-            'cloud_name_required' => 'The Cloud Name field is required.',
-            'api_key_required' => 'The API Key field is required.',
-            'api_secret_required' => 'The API Secret field is required.',
+            'cloud_name_required' => 'Le champ Cloud Name est requis.',
+            'api_key_required' => 'Le champ API Key est requis.',
+            'api_secret_required' => 'Le champ API Secret est requis.',
         ],
-        'saved' => 'Cloudinary settings saved successfully.',
+        'saved' => 'Paramètres Cloudinary enregistrés avec succès.',
+        'save' => 'Enregistrer',
     ],
 
     'upload' => [
@@ -85,13 +102,16 @@ return [
     ],
 
     'sync' => [
-        'disabled' => 'Cloudinary connector is disabled. Enable it before syncing.',
-        'started' => 'Media sync started. This may take a while.',
-        'completed' => 'Media sync completed.',
+        'title'    => 'Synchroniser',
+        'existing' => 'Synchroniser les médias existants',
+        'disabled' => 'Le connecteur Cloudinary est désactivé. Activez-le avant de synchroniser.',
+        'started'  => 'Synchronisation des médias lancée. Cela peut prendre un moment.',
+        'completed' => 'Synchronisation des médias terminée.',
     ],
 
     'restore' => [
-        'started' => 'Media restore started. This may take a while.',
-        'completed' => 'Media restore completed.',
+        'title'    => 'Restaurer les médias',
+        'started'  => 'Restauration des médias lancée. Cela peut prendre un moment.',
+        'completed' => 'Restauration des médias terminée.',
     ],
 ];

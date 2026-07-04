@@ -10,7 +10,7 @@ use Webkul\DataGrid\DataGrid;
 
 class SyncLogsDataGrid extends DataGrid
 {
-    protected $searchPlaceholder = 'admin::app.components.datagrid.toolbar.search_by.model';
+    protected $searchPlaceholder = 'cloudinary::app.logs.datagrid.search_placeholder';
 
     public function prepareQueryBuilder()
     {

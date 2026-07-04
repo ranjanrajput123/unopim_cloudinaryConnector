@@ -96,6 +96,7 @@ class CloudinarySettingsController
         Event::dispatch('core.model.proxy.sync.cloudinarySettings', [
             'old_values' => $oldSettings,
             'new_values' => $settings,
+            'model'      => null,
         ]);
 
         return response()->json([

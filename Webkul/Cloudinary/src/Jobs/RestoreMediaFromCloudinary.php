@@ -25,11 +25,10 @@ class RestoreMediaFromCloudinary implements ShouldQueue
         protected string|null $modelType = null,
     ) {}
 
-    public function handle(CloudinaryService $cloudinaryService, MediaMappingRepository $mediaMappingRepository): void
+    public function handle(): void
     {
-        if (! $cloudinaryService->isEnabled()) {
-            return;
-        }
+        $cloudinaryService = app(CloudinaryService::class);
+        $mediaMappingRepository = app(MediaMappingRepository::class);
 
         if ($this->modelId && $this->modelType) {
             $this->restoreModel($this->modelId, $this->modelType, $cloudinaryService, $mediaMappingRepository);
@@ -50,11 +49,11 @@ class RestoreMediaFromCloudinary implements ShouldQueue
             return;
         }
 
-        $mappings = $mediaMappingRepository->findBy([
-            'model_type' => $modelType,
-            'model_id'   => $modelId,
-            'status'     => 1,
-        ]);
+        $mappings = $mediaMappingRepository->findWhere([
+                'model_type' => $modelType,
+                'model_id'   => $modelId,
+                'status'     => 1,
+            ]);
 
         foreach ($mappings as $mapping) {
             if (! $mapping->cloudinary_url || ! $mapping->local_path) {
@@ -67,7 +66,7 @@ class RestoreMediaFromCloudinary implements ShouldQueue
 
     protected function restoreAll(CloudinaryService $cloudinaryService, MediaMappingRepository $mediaMappingRepository): void
     {
-        $mappings = $mediaMappingRepository->findBy(['status' => 1]);
+        $mappings = $mediaMappingRepository->findWhere(['status' => 1]);
 
         foreach ($mappings as $mapping) {
             if (! $mapping->cloudinary_url || ! $mapping->local_path) {
@@ -129,7 +128,10 @@ class RestoreMediaFromCloudinary implements ShouldQueue
             $image = $model->images->firstWhere('position', $position);
 
             if ($image) {
-                $image->update(['path' => $mapping->local_path]);
+                $relativePath = str_replace(storage_path('app/public/'), '', $mapping->local_path);
+                $relativePath = str_replace('\\', '/', $relativePath);
+
+                $image->update(['path' => $relativePath]);
             }
 
             return;

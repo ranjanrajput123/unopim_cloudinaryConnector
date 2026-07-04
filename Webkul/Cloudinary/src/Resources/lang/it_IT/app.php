@@ -17,21 +17,37 @@ return [
         'cloudinary' => [
             'index'  => 'Cloudinary',
             'settings' => [
-                'index'  => 'Settings',
-                'update' => 'Update Settings',
+                'index'  => 'Impostazioni',
+                'update' => 'Aggiorna impostazioni',
             ],
             'sync' => [
-                'index' => 'Sync Media',
+                'index' => 'Sincronizza',
             ],
             'logs' => [
-                'index' => 'Sync Logs',
+                'index' => 'Registri di sincronizzazione',
             ],
+        ],
+    ],
+
+    'logs' => [
+        'datagrid' => [
+            'id'         => 'ID',
+            'created_at' => 'Creato il',
+            'model_type' => 'Tipo modello',
+            'model_id'   => 'ID modello',
+            'field'      => 'Campo',
+            'status'     => 'Stato',
+            'search_placeholder' => 'Cerca per modello o campo',
+            'synced'     => 'Sincronizzato',
+            'pending'    => 'In attesa',
+            'delete'     => 'Elimina',
         ],
     ],
 
     'settings' => [
         'title' => 'Cloudinary Settings',
         'general' => 'General',
+        'credentials' => 'Credentials',
         'active' => [
             'label' => 'Enable Cloudinary Connector',
         ],
@@ -69,6 +85,7 @@ return [
             'api_secret_required' => 'The API Secret field is required.',
         ],
         'saved' => 'Cloudinary settings saved successfully.',
+        'save' => 'Save',
     ],
 
     'upload' => [
@@ -85,13 +102,16 @@ return [
     ],
 
     'sync' => [
-        'disabled' => 'Cloudinary connector is disabled. Enable it before syncing.',
-        'started' => 'Media sync started. This may take a while.',
-        'completed' => 'Media sync completed.',
+        'title'    => 'Sincronizza',
+        'existing' => 'Sincronizza i media esistenti',
+        'disabled' => 'Il connettore Cloudinary è disabilitato. Abilitalo prima di sincronizzare.',
+        'started'  => 'Sincronizzazione dei media avviata. Potrebbe richiedere del tempo.',
+        'completed' => 'Sincronizzazione dei media completata.',
     ],
 
     'restore' => [
-        'started' => 'Media restore started. This may take a while.',
-        'completed' => 'Media restore completed.',
+        'title'    => 'Ripristina media',
+        'started'  => 'Ripristino dei media avviato. Potrebbe richiedere del tempo.',
+        'completed' => 'Ripristino dei media completato.',
     ],
 ];

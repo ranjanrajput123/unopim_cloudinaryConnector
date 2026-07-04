@@ -17,21 +17,37 @@ return [
         'cloudinary' => [
             'index'  => 'Cloudinary',
             'settings' => [
-                'index'  => 'Settings',
-                'update' => 'Update Settings',
+                'index'  => 'Instellingen',
+                'update' => 'Instellingen bijwerken',
             ],
             'sync' => [
-                'index' => 'Sync Media',
+                'index' => 'Synchroniseren',
             ],
             'logs' => [
-                'index' => 'Sync Logs',
+                'index' => 'Synchronisatielogs',
             ],
+        ],
+    ],
+
+    'logs' => [
+        'datagrid' => [
+            'id'         => 'ID',
+            'created_at' => 'Aangemaakt op',
+            'model_type' => 'Modeltype',
+            'model_id'   => 'Model-ID',
+            'field'      => 'Veld',
+            'status'     => 'Status',
+            'search_placeholder' => 'Zoeken op model of veld',
+            'synced'     => 'Gesynchroniseerd',
+            'pending'    => 'In behandeling',
+            'delete'     => 'Verwijderen',
         ],
     ],
 
     'settings' => [
         'title' => 'Cloudinary Settings',
         'general' => 'General',
+        'credentials' => 'Credentials',
         'active' => [
             'label' => 'Enable Cloudinary Connector',
         ],
@@ -69,6 +85,7 @@ return [
             'api_secret_required' => 'The API Secret field is required.',
         ],
         'saved' => 'Cloudinary settings saved successfully.',
+        'save' => 'Save',
     ],
 
     'upload' => [
@@ -85,13 +102,16 @@ return [
     ],
 
     'sync' => [
-        'disabled' => 'Cloudinary connector is disabled. Enable it before syncing.',
-        'started' => 'Media sync started. This may take a while.',
-        'completed' => 'Media sync completed.',
+        'title'    => 'Synchroniseren',
+        'existing' => 'Bestaande media synchroniseren',
+        'disabled' => 'Cloudinary-connector is uitgeschakeld. Schakel het in voordat u synchroniseert.',
+        'started'  => 'Mediasynchronisatie gestart. Dit kan even duren.',
+        'completed' => 'Mediasynchronisatie voltooid.',
     ],
 
     'restore' => [
-        'started' => 'Media restore started. This may take a while.',
-        'completed' => 'Media restore completed.',
+        'title'    => 'Media herstellen',
+        'started'  => 'Mediaherstel gestart. Dit kan even duren.',
+        'completed' => 'Mediaherstel voltooid.',
     ],
 ];

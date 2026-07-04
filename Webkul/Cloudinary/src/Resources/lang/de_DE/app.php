@@ -17,21 +17,37 @@ return [
         'cloudinary' => [
             'index'  => 'Cloudinary',
             'settings' => [
-                'index'  => 'Settings',
-                'update' => 'Update Settings',
+                'index'  => 'Einstellungen',
+                'update' => 'Einstellungen aktualisieren',
             ],
             'sync' => [
-                'index' => 'Sync Media',
+                'index' => 'Medien synchronisieren',
             ],
             'logs' => [
-                'index' => 'Sync Logs',
+                'index' => 'Synchronisierungsprotokolle',
             ],
+        ],
+    ],
+
+    'logs' => [
+        'datagrid' => [
+            'id'         => 'ID',
+            'created_at' => 'Erstellt am',
+            'model_type' => 'Modelltyp',
+            'model_id'   => 'Modell-ID',
+            'field'      => 'Feld',
+            'status'     => 'Status',
+            'search_placeholder' => 'Nach Modell oder Feld suchen',
+            'synced'     => 'Synchronisiert',
+            'pending'    => 'Ausstehend',
+            'delete'     => 'Löschen',
         ],
     ],
 
     'settings' => [
         'title' => 'Cloudinary Settings',
         'general' => 'General',
+        'credentials' => 'Credentials',
         'active' => [
             'label' => 'Enable Cloudinary Connector',
         ],
@@ -69,6 +85,7 @@ return [
             'api_secret_required' => 'The API Secret field is required.',
         ],
         'saved' => 'Cloudinary settings saved successfully.',
+        'save' => 'Save',
     ],
 
     'upload' => [
@@ -85,13 +102,16 @@ return [
     ],
 
     'sync' => [
-        'disabled' => 'Cloudinary connector is disabled. Enable it before syncing.',
-        'started' => 'Media sync started. This may take a while.',
-        'completed' => 'Media sync completed.',
+        'title'    => 'Synchronisieren',
+        'existing' => 'Bestehende Medien synchronisieren',
+        'disabled' => 'Cloudinary Connector ist deaktiviert. Bitte vor der Synchronisierung aktivieren.',
+        'started'  => 'Mediensynchronisierung gestartet. Dies kann eine Weile dauern.',
+        'completed' => 'Mediensynchronisierung abgeschlossen.',
     ],
 
     'restore' => [
-        'started' => 'Media restore started. This may take a while.',
-        'completed' => 'Media restore completed.',
+        'title'    => 'Medien wiederherstellen',
+        'started'  => 'Wiederherstellung der Medien gestartet. Dies kann eine Weile dauern.',
+        'completed' => 'Wiederherstellung der Medien abgeschlossen.',
     ],
 ];

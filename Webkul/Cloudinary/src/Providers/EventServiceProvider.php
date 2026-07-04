@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Webkul\Cloudinary\Listeners\Asset;
 use Webkul\Cloudinary\Listeners\ProductListener;
+use Webkul\Cloudinary\Listeners\SettingsListener;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -19,5 +20,7 @@ class EventServiceProvider extends ServiceProvider
 
         Event::listen('attribute.option.create.after', [Asset::class, 'afterSwatchCreate']);
         Event::listen('attribute.option.update.after', [Asset::class, 'afterSwatchUpdate']);
+
+        Event::listen('core.model.proxy.sync.cloudinarySettings', [SettingsListener::class, 'afterUpdate']);
     }
 }

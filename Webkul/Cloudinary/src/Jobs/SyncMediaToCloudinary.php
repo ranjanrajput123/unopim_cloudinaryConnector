@@ -230,7 +230,7 @@ class SyncMediaToCloudinary implements ShouldQueue
         return $this->pathExistsInValues($values, $relativePath);
     }
 
-
+    protected function replacePathInValues($values, string $localPath, string $cloudinaryUrl)
     {
         if (is_array($values)) {
             foreach ($values as $key => $value) {

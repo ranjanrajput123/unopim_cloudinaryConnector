@@ -29,9 +29,25 @@ return [
         ],
     ],
 
+    'logs' => [
+        'datagrid' => [
+            'id'         => 'ID',
+            'created_at' => 'Created At',
+            'model_type' => 'Model Type',
+            'model_id'   => 'Model ID',
+            'field'      => 'Field',
+            'status'     => 'Status',
+            'search_placeholder' => 'Search by model or field',
+            'synced'     => 'Synced',
+            'pending'    => 'Pending',
+            'delete'     => 'Delete',
+        ],
+    ],
+
     'settings' => [
         'title' => 'Cloudinary Settings',
         'general' => 'General',
+        'credentials' => 'Credentials',
         'active' => [
             'label' => 'Enable Cloudinary Connector',
         ],
@@ -69,6 +85,7 @@ return [
             'api_secret_required' => 'The API Secret field is required.',
         ],
         'saved' => 'Cloudinary settings saved successfully.',
+        'save' => 'Save',
     ],
 
     'upload' => [
@@ -85,14 +102,17 @@ return [
     ],
 
     'sync' => [
+        'title'    => 'Sync',
+        'existing' => 'Sync Existing Media',
         'disabled' => 'Cloudinary connector is disabled. Enable it before syncing.',
-        'started' => 'Media sync started. This may take a while.',
+        'started'  => 'Media sync started. This may take a while.',
         'completed' => 'Media sync completed.',
-        'logs' => 'Sync Logs',
+        'logs'    => 'Sync Logs',
     ],
 
     'restore' => [
-        'started' => 'Media restore started. This may take a while.',
+        'title'    => 'Restore Media',
+        'started'  => 'Media restore started. This may take a while.',
         'completed' => 'Media restore completed.',
     ],
 ];
